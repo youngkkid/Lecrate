@@ -1,5 +1,5 @@
 import SwiftUI
-let kt=Theme(name:"Lecrate",symbol:"shippingbox.fill",eyebrow:"Index of things",slogan:"A place for every piece.",intro:"Label your crates, list their contents, and check whether an array of identical boxes fits before you pack.",ink:Color(hex:0x173b40),paper:Color(hex:0xf3f8f2),pop:Color(hex:0xf19a7d),wash:Color(hex:0xd9eae4))
+let kt=Theme(name:"Lecrate",symbol:"shippingbox.fill",eyebrow:"Index of things",slogan:"A place for every piece.",intro:"Label your crates, list their contents, and check whether an array of identical boxes fits before you pack.",ink:Color(hex:0x2B2D2F),paper:Color(hex:0xF4EEE6),pop:Color(hex:0xF1C40F),wash:Color(hex:0xD8C8B8))
 let recordFields=[FieldSpec("Inside width · cm",1,1000,45),FieldSpec("Inside depth · cm",1,1000,32),FieldSpec("Inside height · cm",1,1000,26)]
 struct CrateCalc{let r:Record;init(_ r:Record){self.r=r};var liters:Double{r.numbers.prefix(3).reduce(1,*)/1000}
  func fit(_ item:[Double])->(Int,[Int],[Double]){
