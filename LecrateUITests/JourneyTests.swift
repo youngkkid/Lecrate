@@ -14,7 +14,11 @@ final class JourneyTests:XCTestCase {
  XCTAssertTrue(app.buttons["tool1"].waitForExistence(timeout:4));shot("02-Crate")
  app.buttons["tool1"].tap();sleep(1);shot("03-Fit");back()
  app.buttons["tool2"].tap();let obj=app.textFields["itemName"];obj.tap();obj.typeText("Linen rolls");app.buttons["addItem"].tap();sleep(1);shot("04-Inventory");back()
- app.buttons["tool3"].tap();sleep(1);if app.buttons["mark"].isHittable {app.buttons["mark"].tap()};shot("05-Label");back()
+ app.buttons["tool3"].tap();sleep(1);if app.buttons["mark"].isHittable {app.buttons["mark"].tap()};shot("05-Label");app.buttons["shareSlip"].tap()
+ let sheet=app.sheets.firstMatch;let close=app.buttons["Close"].firstMatch;let copy=app.buttons["Copy"].firstMatch
+ XCTAssertTrue(sheet.waitForExistence(timeout:3) || close.exists || copy.exists,"System share sheet should be shown")
+ // Terminate to dismiss the system sheet without selecting any recipient or sending data.
+ app.terminate();app.launch();XCTAssertTrue(row.waitForExistence(timeout:6));row.tap();back()
  app.terminate();app.launch();XCTAssertTrue(row.waitForExistence(timeout:6));row.tap();app.buttons["edit"].tap();XCTAssertTrue(app.textFields["recordName"].waitForExistence(timeout:3));XCTAssertEqual(app.textFields["recordName"].value as? String,"Print studio crate");app.buttons["Cancel"].tap();back()
  app.buttons["settings"].tap();app.buttons["awards"].tap();XCTAssertTrue(app.staticTexts["Milestones"].firstMatch.waitForExistence(timeout:3));back();app.buttons["Privacy policy"].tap();XCTAssertTrue(app.webViews.firstMatch.waitForExistence(timeout:4))
  }
